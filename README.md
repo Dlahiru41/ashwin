@@ -8,6 +8,17 @@ npm run dev       # local preview at http://localhost:5173
 npm run build     # production files in /dist
 ```
 
+## Deploying to Vercel
+
+1. In Vercel, **Add New → Project** and import the `Dlahiru41/ashwin` GitHub repository.
+2. Leave the detected settings as they are (Framework: Vite, Build: `npm run build`, Output: `dist`).
+   These are also pinned in `vercel.json`.
+3. Click **Deploy**. Every push to `main` redeploys automatically.
+
+Social-share previews (og:image, canonical URL) use the project's Vercel production domain automatically.
+When you add a custom domain, set an environment variable `SITE_URL` (e.g. `https://sjexoticrentals.lk`)
+in Vercel → Settings → Environment Variables, then redeploy.
+
 ## Updating content
 
 | What | Where |

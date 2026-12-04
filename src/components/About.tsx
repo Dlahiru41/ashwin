@@ -28,7 +28,18 @@ export function About() {
               you're proud to drive and leave the details to us.
             </p>
           </SectionHeading>
-          <p className="eyebrow mt-10 border-t border-line pt-6 text-gold">{site.tagline}</p>
+          {site.team.length > 0 ? (
+            <dl className="mt-10 grid gap-6 border-t border-line pt-7 sm:grid-cols-2">
+              {site.team.map((m) => (
+                <div key={m.name}>
+                  <dt className="font-display text-xl font-medium text-cream">{m.name}</dt>
+                  <dd className="eyebrow mt-1.5 text-[0.6875rem] text-gold">{m.role}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="eyebrow mt-10 border-t border-line pt-6 text-gold">{site.tagline}</p>
+          )}
         </div>
       </div>
     </section>

@@ -10,16 +10,16 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
       <span className="mt-0.5 text-gold">{icon}</span>
       <div>
         <dt className="eyebrow text-[0.6875rem] text-muted">{label}</dt>
-        <dd className="mt-1.5 text-lg text-cream">{children}</dd>
+        <dd className="mt-1.5 space-y-1 text-lg text-cream">{children}</dd>
       </div>
     </div>
   )
 }
 
-const Missing = () => <span className="text-base text-muted italic">Placeholder: to be supplied</span>
+const linkClass = 'tabular block transition-colors hover:text-gold'
 
 export function Contact() {
-  const { phone, email, location, whatsapp } = site.contact
+  const { phones, email, location, whatsapp } = site.contact
   const wa = whatsappLink()
   const tel = telLink()
   const mail = mailLink()
@@ -66,36 +66,36 @@ export function Contact() {
 
         <div>
           <dl className="border-t border-line">
-            <Row icon={<WhatsAppIcon />} label="WhatsApp">
-              {wa && whatsapp ? (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
-                  {phone ?? `+${whatsapp}`}
-                </a>
-              ) : (
-                <Missing />
-              )}
-            </Row>
-            <Row icon={<PhoneIcon />} label="Telephone">
-              {tel ? (
-                <a href={tel} className="tabular transition-colors hover:text-gold">
-                  {phone}
-                </a>
-              ) : (
-                <Missing />
-              )}
-            </Row>
-            <Row icon={<MailIcon />} label="Email">
-              {mail ? (
+            {whatsapp.length > 0 && (
+              <Row icon={<WhatsAppIcon />} label="WhatsApp">
+                {whatsapp.map((n) => (
+                  <a key={n} href={whatsappLink(undefined, n) ?? '#'} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {n}
+                  </a>
+                ))}
+              </Row>
+            )}
+            {phones.length > 0 && (
+              <Row icon={<PhoneIcon />} label="Telephone">
+                {phones.map((p) => (
+                  <a key={p} href={telLink(p) ?? '#'} className={linkClass}>
+                    {p}
+                  </a>
+                ))}
+              </Row>
+            )}
+            {mail && (
+              <Row icon={<MailIcon />} label="Email">
                 <a href={mail} className="break-all transition-colors hover:text-gold">
                   {email}
                 </a>
-              ) : (
-                <Missing />
-              )}
-            </Row>
-            <Row icon={<PinIcon />} label="Location">
-              {location ?? <Missing />}
-            </Row>
+              </Row>
+            )}
+            {location && (
+              <Row icon={<PinIcon />} label="Location">
+                {location}
+              </Row>
+            )}
           </dl>
 
           {site.social.length > 0 && (

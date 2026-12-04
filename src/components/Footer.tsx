@@ -4,7 +4,7 @@ import { mailLink, telLink, whatsappLink } from '../lib/contact'
 import { BrandLogo } from './BrandLogo'
 
 export function Footer() {
-  const { phone, email, location } = site.contact
+  const { phones, email, location } = site.contact
   const wa = whatsappLink()
   const tel = telLink()
   const mail = mailLink()
@@ -45,13 +45,13 @@ export function Footer() {
                     </a>
                   </li>
                 )}
-                {tel && (
-                  <li>
-                    <a href={tel} className="transition-colors hover:text-gold">
-                      {phone}
+                {phones.map((p) => (
+                  <li key={p}>
+                    <a href={telLink(p) ?? '#'} className="tabular transition-colors hover:text-gold">
+                      {p}
                     </a>
                   </li>
-                )}
+                ))}
                 {mail && (
                   <li>
                     <a href={mail} className="break-all transition-colors hover:text-gold">

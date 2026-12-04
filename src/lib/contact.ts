@@ -7,16 +7,17 @@ export const formatLKR = (amount: number) => `LKR ${lkr.format(amount)}`
 
 export const DEFAULT_ENQUIRY = `Hello ${site.name}, I'd like to make an enquiry about renting a vehicle.`
 
+const digits = (n: string) => n.replace(/\D/g, '')
+
 /** wa.me link with a pre-filled message, or null if no WhatsApp number is configured. */
-export function whatsappLink(message: string = DEFAULT_ENQUIRY): string | null {
-  const number = site.contact.whatsapp?.replace(/\D/g, '')
-  if (!number) return null
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+export function whatsappLink(message: string = DEFAULT_ENQUIRY, number = site.contact.whatsapp[0]): string | null {
+  if (!number || !digits(number)) return null
+  return `https://wa.me/${digits(number)}?text=${encodeURIComponent(message)}`
 }
 
-export function telLink(): string | null {
-  const phone = site.contact.phone?.replace(/[^\d+]/g, '')
-  return phone ? `tel:${phone}` : null
+export function telLink(phone = site.contact.phones[0]): string | null {
+  const clean = phone?.replace(/[^\d+]/g, '')
+  return clean ? `tel:${clean}` : null
 }
 
 export function mailLink(subject = `Enquiry: ${site.name}`): string | null {

@@ -100,7 +100,7 @@ export const vehicles: Vehicle[] = [
     image: demoPhoto('1767274592417-c986b7619c8c'),
     imageAlt: 'White Range Rover parked on a paved driveway',
     rates: { daily: 85000, weekly: 540000 },
-    conditions: ['Chauffeur-driven only'],
+    conditions: ['Minimum 2-day rental'],
   },
   {
     id: 'toyota-alphard',

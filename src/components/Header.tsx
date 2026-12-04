@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import logo from '../assets/logo-emblem.webp'
 import { navLinks } from '../config/navigation'
 import { site } from '../config/site'
 import { enquiryHref } from '../lib/contact'
+import { BrandLogo } from './BrandLogo'
 import { ButtonLink } from './Button'
 import { CloseIcon, MenuIcon } from './Icons'
 
@@ -41,11 +41,8 @@ export function Header() {
       }`}
     >
       <div className="container-page flex h-18 items-center justify-between gap-6 lg:h-20">
-        <a href="#home" className="flex shrink-0 items-center gap-3" aria-label={`${site.name}, back to top`}>
-          <img src={logo} alt={`${site.name} logo`} width={358} height={400} className="h-12 w-auto lg:h-14" />
-          <span className="hidden font-display text-xl leading-none font-semibold tracking-wide text-cream sm:block">
-            SJ Exotic <span className="text-gold">Rentals</span>
-          </span>
+        <a href="#home" className="shrink-0" aria-label={`${site.name}, back to top`}>
+          <BrandLogo size="sm" wordmark="sm-up" />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">

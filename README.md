@@ -33,4 +33,4 @@ Anything not supplied is shown as a labelled placeholder. Missing rates display 
 Once a WhatsApp number is set, every Enquire button opens WhatsApp with a pre-filled message, and a
 floating WhatsApp button appears on phones.
 
-The original logo file is kept in `brand/logo-original.jpg`.
+Original logo files are kept in `brand/` (the mark, and the lockup reference showing how it is presented).

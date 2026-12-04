@@ -1,7 +1,7 @@
-import logo from '../assets/logo-emblem.webp'
 import { navLinks } from '../config/navigation'
 import { site } from '../config/site'
 import { mailLink, telLink, whatsappLink } from '../lib/contact'
+import { BrandLogo } from './BrandLogo'
 
 export function Footer() {
   const { phone, email, location } = site.contact
@@ -14,9 +14,9 @@ export function Footer() {
     <footer className="border-t border-line bg-ink-deep pt-16 pb-10 text-sm">
       <div className="container-page">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="max-w-xs">
-            <img src={logo} alt={`${site.name} logo`} loading="lazy" width={358} height={400} className="h-20 w-auto" />
-            <p className="mt-5 leading-relaxed text-muted">
+          <div className="max-w-sm">
+            <BrandLogo showTagline />
+            <p className="mt-6 leading-relaxed text-muted">
               Premium vehicles in Sri Lanka. Rent, drive and relax, with elite service and a flawless ride.
             </p>
           </div>

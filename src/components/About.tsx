@@ -9,11 +9,11 @@ export function About() {
         <figure className="mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
           <img
             src={logo}
-            alt={`${site.legalName} crest`}
+            alt={`${site.name} logo`}
             loading="lazy"
-            width={900}
-            height={900}
-            className="aspect-square w-full border border-line object-cover"
+            width={800}
+            height={800}
+            className="mx-auto aspect-square w-full max-w-[26rem] rounded-[20px] border border-gold/40 object-cover"
           />
         </figure>
 

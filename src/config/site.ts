@@ -33,7 +33,7 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'SJ Exotic Rentals',
   legalName: 'SJ Exotic (Pvt) Ltd',
-  tagline: 'Luxury Fleet | Elite Service',
+  tagline: 'Premium Self-Drive Fleet · Sri Lanka',
   description:
     "Premium vehicles in Sri Lanka. No hassle, zero headaches. Rent, drive, and relax. We take full responsibility for your journey's comfort and safety.",
 
